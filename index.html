@@ -185,6 +185,10 @@ body{font-family:-apple-system,'Segoe UI',sans-serif;background:#f5f7fa;overscro
   <div class="app-list" id="app-list"></div>
   <div class="divider"><span>또는</span></div>
   <button class="btn-new" onclick="showNew()">＋ 새 출납부 만들기</button>
+  <div style="display:flex;gap:8px;width:100%;max-width:400px;margin-top:14px">
+    <button onclick="doBackup()" style="flex:1;padding:12px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:#fff;font-size:13px;font-weight:700;cursor:pointer">💾 백업</button>
+    <button onclick="showRestore()" style="flex:1;padding:12px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:#fff;font-size:13px;font-weight:700;cursor:pointer">📥 복원</button>
+  </div>
 </div>
 
 <!-- 신규/수정 생성 화면 -->
@@ -458,6 +462,70 @@ function doCreate(){
 }
 
 // ── 앱 실행 ──
+
+// ══ 백업 / 복원 ══
+function buildBackup(){
+  var apps=getApps();
+  var data={};
+  for(var i=0;i<apps.length;i++){
+    try{data[i]=JSON.parse(localStorage.getItem(dk(i))||'[]');}catch(e){data[i]=[];}
+  }
+  return {v:1,apps:apps,data:data,exported:new Date().toISOString()};
+}
+
+function doBackup(){
+  var obj=buildBackup();
+  var code=btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+  document.getElementById('backup-text').value=code;
+  document.getElementById('backup-ov').style.display='flex';
+}
+
+function copyBackup(){
+  var ta=document.getElementById('backup-text');
+  ta.select();
+  ta.setSelectionRange(0,999999);
+  try{
+    document.execCommand('copy');
+    if(navigator.clipboard)navigator.clipboard.writeText(ta.value);
+    alert('✓ 백업 코드가 복사되었습니다.\n메모나 카카오톡에 붙여넣어 보관하세요.');
+  }catch(e){
+    alert('복사 실패. 텍스트를 길게 눌러 직접 복사해주세요.');
+  }
+}
+
+function closeBackup(){document.getElementById('backup-ov').style.display='none';}
+
+function showRestore(){
+  document.getElementById('restore-text').value='';
+  document.getElementById('restore-ov').style.display='flex';
+}
+
+function closeRestore(){document.getElementById('restore-ov').style.display='none';}
+
+function doRestore(){
+  var code=document.getElementById('restore-text').value.trim();
+  if(!code){alert('백업 코드를 붙여넣어 주세요');return;}
+  try{
+    var json=decodeURIComponent(escape(atob(code)));
+    var obj=JSON.parse(json);
+    if(!obj.apps){throw new Error('형식 오류');}
+    if(!confirm('복원하시겠습니까?\n현재 데이터는 백업 데이터로 교체됩니다.\n\n출납부 '+obj.apps.length+'개')){return;}
+    // 기존 앱 데이터 키 삭제
+    var oldApps=getApps();
+    for(var i=0;i<oldApps.length;i++){localStorage.removeItem(dk(i));}
+    // 복원
+    localStorage.setItem('cb_apps',JSON.stringify(obj.apps));
+    if(obj.data){
+      for(var k in obj.data){localStorage.setItem(dk(k),JSON.stringify(obj.data[k]));}
+    }
+    alert('✓ 복원 완료! 출납부 '+obj.apps.length+'개를 불러왔습니다.');
+    closeRestore();
+    location.href=location.pathname; // 새로고침
+  }catch(e){
+    alert('❌ 복원 실패: 백업 코드가 올바르지 않습니다.\n\n'+e.message);
+  }
+}
+
 function switchApp(){
   location.href=location.pathname;
 }
@@ -715,5 +783,28 @@ function showBanner(){document.getElementById('ibanner').style.display='flex';}
 function disBanner(){localStorage.setItem('cb_bd','1');document.getElementById('ibanner').style.display='none';}
 function instPWA(){if(dp){dp.prompt();dp.userChoice.then(function(r){dp=null;if(r.outcome==='accepted')disBanner();});}}
 </script>
+
+<!-- 백업 모달 -->
+<div id="backup-ov" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:400;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:16px;padding:24px;width:100%;max-width:400px;max-height:85vh;overflow-y:auto">
+    <div style="font-size:18px;font-weight:900;color:#1b3a2a;margin-bottom:8px">💾 데이터 백업</div>
+    <div style="font-size:13px;color:#666;margin-bottom:16px;line-height:1.6">아래 백업 코드를 <b>전체 선택 → 복사</b>하여 메모나 카카오톡에 저장하세요. 나중에 복원할 때 사용합니다.</div>
+    <textarea id="backup-text" readonly style="width:100%;height:140px;padding:12px;border:1.5px solid #ddd;border-radius:10px;font-size:11px;font-family:monospace;background:#f9f9f9;resize:none;word-break:break-all"></textarea>
+    <button onclick="copyBackup()" style="width:100%;padding:13px;border-radius:12px;border:none;background:#1b3a2a;color:#f4c430;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px">📋 복사하기</button>
+    <button onclick="closeBackup()" style="width:100%;padding:11px;border-radius:12px;border:2px solid #e0e0e0;background:#fff;color:#666;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px">닫기</button>
+  </div>
+</div>
+
+<!-- 복원 모달 -->
+<div id="restore-ov" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:400;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:16px;padding:24px;width:100%;max-width:400px">
+    <div style="font-size:18px;font-weight:900;color:#1b3a2a;margin-bottom:8px">📥 데이터 복원</div>
+    <div style="font-size:13px;color:#666;margin-bottom:16px;line-height:1.6">백업해둔 코드를 아래에 <b>붙여넣기</b>한 후 복원 버튼을 누르세요.<br><span style="color:#c0392b">⚠️ 현재 데이터는 백업 데이터로 교체됩니다.</span></div>
+    <textarea id="restore-text" placeholder="여기에 백업 코드를 붙여넣으세요" style="width:100%;height:140px;padding:12px;border:1.5px solid #ddd;border-radius:10px;font-size:11px;font-family:monospace;background:#f9f9f9;resize:none;word-break:break-all"></textarea>
+    <button onclick="doRestore()" style="width:100%;padding:13px;border-radius:12px;border:none;background:#c0392b;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px">📥 복원하기</button>
+    <button onclick="closeRestore()" style="width:100%;padding:11px;border-radius:12px;border:2px solid #e0e0e0;background:#fff;color:#666;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px">취소</button>
+  </div>
+</div>
+
 </body>
 </html>
