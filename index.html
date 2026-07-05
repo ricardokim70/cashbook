@@ -165,15 +165,14 @@ body{font-family:-apple-system,'Segoe UI',sans-serif;background:#f5f7fa;overscro
 /* 출력 전용 */
 #ph{display:none}
 @media print{
+  @page{margin:12mm}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  .screen,#hdr,#ibanner,#sheet-ov,#del-ov,#pdf-ov,.d-acts,#app>div:last-child{display:none!important}
-  #app{display:block!important;max-width:100%!important}
-  #list{padding:0!important}
-  #ph{display:block!important}
-  .card{break-inside:avoid;box-shadow:none!important;border-radius:6px!important;margin-bottom:5px!important;border-left-width:3px!important}
-  .card-det{display:none!important}
-  .c-rcpt{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body>*{display:none!important}
+  #print-area{display:block!important;position:static!important}
+  #print-area *{visibility:visible!important}
 }
+#print-area{display:none}
+
 </style>
 </head>
 <body>
@@ -238,28 +237,8 @@ body{font-family:-apple-system,'Segoe UI',sans-serif;background:#f5f7fa;overscro
   <div id="list"></div>
 </div>
 
-<!-- 출력 전용 헤더 -->
-<div id="ph">
-  <div style="text-align:center;padding:16px 0 14px;border-bottom:3px solid #1b3a2a;margin-bottom:14px">
-    <div style="font-size:26px;font-weight:900;color:#1b3a2a" id="ph-ttl"></div>
-    <div style="font-size:11px;color:#777;margin-top:5px" id="ph-dt"></div>
-  </div>
-  <div style="display:flex;border:1.5px solid #ddd;border-radius:8px;overflow:hidden;margin-bottom:8px">
-    <div style="flex:1;padding:8px 10px;border-right:1px solid #ddd;text-align:center">
-      <div style="font-size:10px;color:#999;font-weight:700">총 수입</div>
-      <div style="font-size:13px;font-weight:900;color:#1b6b3a" id="ph-inc"></div>
-    </div>
-    <div style="flex:1;padding:8px 10px;border-right:1px solid #ddd;text-align:center">
-      <div style="font-size:10px;color:#999;font-weight:700">총 지출</div>
-      <div style="font-size:13px;font-weight:900;color:#c0392b" id="ph-exp"></div>
-    </div>
-    <div style="flex:1;padding:8px 10px;text-align:center">
-      <div style="font-size:10px;color:#999;font-weight:700">순 잔액</div>
-      <div style="font-size:13px;font-weight:900" id="ph-bal"></div>
-    </div>
-  </div>
-  <div style="font-size:10px;color:#aaa;margin-bottom:8px" id="ph-rate"></div>
-</div>
+<!-- 출력 전용 영역 -->
+<div id="print-area"></div>
 
 <!-- 입력 시트 -->
 <div id="sheet-ov" onclick="if(event.target===this)closeForm()">
@@ -631,17 +610,75 @@ function confDel(){
 
 // ── PDF 출력 ──
 function doPrint(){
-  var apps=getApps();var title=apps[ci]?apps[ci].title:'금전출납부';
-  document.getElementById('ph-ttl').textContent=title;
-  document.getElementById('ph-dt').textContent=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})+' 출력';
-  document.getElementById('ph-rate').textContent='환율 Q'+R+' = $1  ·  지출 항목의 No.는 영수증 번호입니다';
+  var apps=getApps();
+  var title=apps[ci]?apps[ci].title:'금전출납부';
   var tI=0,tE=0,uB=0;
   entries.forEach(function(e){if(e.type==='income'){tI+=e.ua;uB+=e.ua;}else{tE+=e.ua;uB-=e.ua;}});
-  document.getElementById('ph-inc').textContent='$'+fmt(tI)+' / Q'+fmt(tI*R);
-  document.getElementById('ph-exp').textContent='$'+fmt(tE)+' / Q'+fmt(tE*R);
-  var b=document.getElementById('ph-bal');
-  b.textContent='$'+fmt(uB)+' / Q'+fmt(uB*R);
-  b.style.color=uB>=0?'#1b6b3a':'#c0392b';
+  var dateStr=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+
+  var h='';
+  // 제목 헤더
+  h+='<div style="text-align:center;padding:0 0 12px;border-bottom:3px solid #1b3a2a;margin-bottom:14px">';
+  h+='<div style="font-size:24px;font-weight:900;color:#1b3a2a">'+esc(title)+'</div>';
+  h+='<div style="font-size:11px;color:#777;margin-top:5px">'+dateStr+' 출력 · 환율 Q'+R+' = $1</div>';
+  h+='</div>';
+
+  // 요약 박스
+  h+='<div style="display:flex;border:1.5px solid #ccc;border-radius:6px;overflow:hidden;margin-bottom:14px">';
+  h+='<div style="flex:1;padding:8px;border-right:1px solid #ccc;text-align:center">';
+  h+='<div style="font-size:10px;color:#888;font-weight:700">총 수입</div>';
+  h+='<div style="font-size:13px;font-weight:900;color:#1b6b3a">$'+fmt(tI)+'</div>';
+  h+='<div style="font-size:10px;color:#999">Q'+fmt(tI*R)+'</div></div>';
+  h+='<div style="flex:1;padding:8px;border-right:1px solid #ccc;text-align:center">';
+  h+='<div style="font-size:10px;color:#888;font-weight:700">총 지출</div>';
+  h+='<div style="font-size:13px;font-weight:900;color:#c0392b">$'+fmt(tE)+'</div>';
+  h+='<div style="font-size:10px;color:#999">Q'+fmt(tE*R)+'</div></div>';
+  h+='<div style="flex:1;padding:8px;text-align:center">';
+  h+='<div style="font-size:10px;color:#888;font-weight:700">순 잔액</div>';
+  h+='<div style="font-size:13px;font-weight:900;color:'+(uB>=0?'#1b6b3a':'#c0392b')+'">$'+fmt(uB)+'</div>';
+  h+='<div style="font-size:10px;color:#999">Q'+fmt(uB*R)+'</div></div>';
+  h+='</div>';
+
+  // 표
+  h+='<table style="width:100%;border-collapse:collapse;font-size:11px">';
+  h+='<thead><tr style="background:#1b3a2a;color:#fff">';
+  h+='<th style="padding:6px 4px;border:1px solid #1b3a2a;text-align:center">날짜</th>';
+  h+='<th style="padding:6px 4px;border:1px solid #1b3a2a;text-align:left">내역</th>';
+  h+='<th style="padding:6px 4px;border:1px solid #1b3a2a;text-align:right">수입</th>';
+  h+='<th style="padding:6px 4px;border:1px solid #1b3a2a;text-align:right">지출</th>';
+  h+='<th style="padding:6px 4px;border:1px solid #1b3a2a;text-align:right">잔액</th>';
+  h+='<th style="padding:6px 4px;border:1px solid #1b3a2a;text-align:center">비고</th>';
+  h+='</tr></thead><tbody>';
+
+  var rB=0;
+  entries.forEach(function(row){
+    var inc=row.type==='income';
+    rB+=inc?row.ua:-row.ua;
+    var bg=inc?'#f0f9f4':'#fdf3f2';
+    h+='<tr style="background:'+bg+'">';
+    h+='<td style="padding:5px 4px;border:1px solid #ddd;text-align:center;white-space:nowrap">'+row.date+'</td>';
+    h+='<td style="padding:5px 4px;border:1px solid #ddd;text-align:left">'+esc(row.desc)+'</td>';
+    // 수입
+    h+='<td style="padding:5px 4px;border:1px solid #ddd;text-align:right;color:#1b6b3a">';
+    if(inc)h+='$'+fmt(row.ua)+'<br><span style="font-size:9px;color:#999">Q'+fmt(row.ga)+'</span>';
+    h+='</td>';
+    // 지출
+    h+='<td style="padding:5px 4px;border:1px solid #ddd;text-align:right;color:#c0392b">';
+    if(!inc)h+='$'+fmt(row.ua)+'<br><span style="font-size:9px;color:#999">Q'+fmt(row.ga)+'</span>';
+    h+='</td>';
+    // 잔액
+    h+='<td style="padding:5px 4px;border:1px solid #ddd;text-align:right;font-weight:700;color:'+(rB>=0?'#1b3a2a':'#c0392b')+'">';
+    h+='$'+fmt(rB)+'<br><span style="font-size:9px;color:#999;font-weight:400">Q'+fmt(rB*R)+'</span></td>';
+    // 비고 (영수증 번호)
+    h+='<td style="padding:5px 4px;border:1px solid #ddd;text-align:center">';
+    if(!inc&&row.receiptNo)h+='<span style="background:#c0392b;color:#fff;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:700">No.'+row.receiptNo+'</span>';
+    h+='</td>';
+    h+='</tr>';
+  });
+  h+='</tbody></table>';
+  h+='<div style="font-size:9px;color:#aaa;margin-top:10px">* 지출 항목의 No.는 영수증 번호입니다. 잔액은 USD 기준이며 GTQ는 환율 환산값입니다.</div>';
+
+  document.getElementById('print-area').innerHTML=h;
   document.getElementById('pdf-ov').classList.add('on');
 }
 function startPrint(){
