@@ -484,10 +484,9 @@ window.addEventListener('load',function(){
   // URL 파라미터로 특정 앱 지정된 경우만 바로 실행 (홈화면 아이콘용)
   var p=new URLSearchParams(location.search).get('app');
   if(p!==null){var i=parseInt(p);if(!isNaN(i)&&apps[i]){ci=i;R=apps[i].rate||7.4;launch(apps[i].title);return;}}
-  // 앱이 1개면 자동 진입 (홈화면 아이콘 반복 문제 방지)
-  if(apps.length===1){ci=0;R=apps[0].rate||7.4;launch(apps[0].title);return;}
-  // 앱이 여러 개면 선택 화면
-  if(apps.length>1){showSel(apps);return;}
+  // 그 외에는 항상 선택 화면 표시 (기존 출납부 확인 가능)
+  if(apps.length>=1){showSel(apps);return;}
+  // 저장된 출납부가 없으면 신규 생성 화면
   showNew();
 });
 
