@@ -2,6 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>
+window.onerror = function(msg, url, line, col, error) {
+  document.body.innerHTML = '<div style="background:#fff;padding:24px;font-family:monospace;font-size:13px;color:#c0392b;white-space:pre-wrap">JS 오류 발생:\n\n' + msg + '\n\n위치: 줄 ' + line + ', 열 ' + col + '</div>';
+  return true;
+};
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
