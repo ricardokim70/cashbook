@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta id="meta-title" name="apple-mobile-web-app-title" content="금전출납부">
+<meta name="theme-color" content="#1b3a2a">
+<title id="page-title">금전출납부</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGvUlEQVR4nO2cy5HdSAwEx4/1YE1Y//3SXqXQj+TrIqpQechrN5DNjDcX6euf//79CuGbwQx3ZlUwvde6txof4Dthmz6SzQGs2meLSDfB7BOy20aRDoLZIWTPBpkTcpk9ZN8mmW/KZeaQvRtlviGXWUP2b5aplNs8Y9RbIVQjtnW+uLdCqEZs42yRb4VMjdymmRwYCWB6aWexLfM48WoA08u6i22YxZFXApheMkHs9jmckQYwvVyK2M0zJCAJYHopB6ZdTd+fBAFMSV18fxJHA5hexgn3AKb9OHEkgOklHHENYNqLIx8FMD28M24BTPtwhgDelLrszg08CmB66ARcApj2kAABvCV10X2buBXA9LBJTAcwvX8SBPCG1CV3beRSANNDJjIVwPTeiRCAWuqCezbzxwCmh0vm7QCm902GAJRSw+9ogACUUsPvaOCXAUwPtYG3ApjecwMEoJIafH4TBKCSGnx+Ez8EMD3MJtQBTO+3CQJQSA09uxECUEgNPbsRAlBIDT27EQJQSA09uxECUEgNPbsRAlBIDT27EQJQSA09uxECUEgNPbuRL4RCNfwCnIdfgBz4E0ghNfTsRghAITX07EYIQCE19OxGCEAhNfTsRghAITX07EYIQCE19OxGCEAhNfTsRghAITX07Eb4N8GnhYpd8laHXRKAQGrw+U0QgEpq8PlN/BQAYg8IFXvkrQ57JACB1PA7GiAApdTwOxr4bQCI/VCo2CFvddghAQikLrhnM38NALEfCBX7460O+yMAgdQld23kcgCIfShU7I63OuyOAARSF923idsBIPaBULE33uqwNwIQSF125wYeB4DYm0LFznirw86uBIDYG0LFvnirw76uBoDYi0LFrqbvT+KSKwIQSF18fxLHA2gX6+DJYYYELnu6G0CrWBdHLnM4c8vRkwDaxDr5cZrFkdt+ngbQItbNjds8Tjxy80kA28U6enGcyYHHXj4NYKNcZx/Os0W+1akAtoh1d+E+X9xbnQwgXWyCh4QZo97qdACJcpP2T5o1Yn9VAAlyE/dOnNl6b3UAjnKT902e3XLftwJwkLthzw07WO35dgBvC96227Z9xnebDEAleHqXjQGsfavxAW6Kn55h4iOx+mC2vZXysQDsIQCohgCgGgKAaggAqiEAqIYAoBoCgGoIAKohAKiGAKAaAoBqCACqIQCohgCgGgKAaggAqiEAqIYAoBoCgGoIAKohAKhm/L+luME3gxnuzKpgeq91bzU+wHfCNn0kmwNYtc8WkW6C2Sdkt40iHQSzQ8ieDTIn5DJ7yL5NMt+Uy8whezfKfEMus4bs3yxTKbd5xqi3QqhGbOt8cW+FUI3Yxtki3wqZGrlNMzkwEsD00s5iW+Zx4tUAppd1F9swiyOvBDC9ZILY7XM4Iw1gerkUsZtnSEASwPRSDky7mr4/CQKYkrr4/iSOBjC9jBPuAUz7ceJIANNLOOIawLQXRz4KYHp4Z9wCmPbhDAG8KXXZnRt4FMD00Am4BDDtIQECeEvqovs2cSuA6WGTmA5gev8kCOANqUvu2silAKaHTGQqgOm9EyEAtdQF92zmjwFMD5fM2wFM75sMASilht/RAAEopYbf0cAvA5geagNvBTC95wYIQCU1+PwmCEAlNfj8Jn4IYHqYTagDmN5vEwSgkBp6diMEoJAaenYjBKCQGnp2IwSgkBp6diMEoJAaenYjBKCQGnp2IwSgkBp6diMEoJAaenYjXwiFavgFOA+/ADnwJ5BCaujZjRCAQmro2Y0QgEJq6NmNEIBCaujZjRCAQmro2Y0QgEJq6NmNEIBCaujZjRCAQmro2Y3wb4JPCxW75K0OuyQAgdTg85sgAJXU4POb+CkAxB4QKvbIWx32SAACqeF3NEAASqnhdzTw2wAQ+6FQsUPe6rBDAhBIXXDPZv4aAGI/ECr2x1sd9kcAAqlL7trI5QAQ+1Co2B1vddgdAQikLrpvE7cDQOwDoWJvvNVhbwQgkLrszg08DgCxN4WKnfFWh51dCQCxN4SKffFWh31dDQCxF4WKXU3fn8QlVwQgkLr4/iSOB9Au1sGTwwwJXPZ0N4BWsS6OXOZw5pajJwG0iXXy4zSLI7f9PA2gRaybG7d5nHjk5pMAtot19OI4kwOPvXwawEa5zj6cZ4t8q1MBbBHr7sJ9vri3OhlAutgEDwkzRr3V6QAS5SbtnzRrxP6qABLkJu6dOLP13uoAHOUm75s8u+W+bwXgIHfDnht2sNrz7QDeFrxtt237jO82GYBK8PQuGwNY+1bjA9wUPz3DxEdi9cFse6v/AWMAdZXt5ACNAAAAAElFTkSuQmCC">
+<link id="manifest-link" rel="manifest">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,'Segoe UI',sans-serif;background:#f5f7fa;overscroll-behavior:none}
+:root{--gd:#1b3a2a;--gm:#2e6b47;--gl:#e8f5ed;--gold:#f4c430;--red:#c0392b;--rl:#fdecea;--blu:#1565c0;--bl:#e3f0ff}
+
+/* 공통 화면 */
+.screen{position:fixed;inset:0;background:linear-gradient(160deg,#1b3a2a,#2e6b47);display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;z-index:50;overflow-y:auto}
+.screen.on{display:flex}
+.logo{font-size:52px;margin-bottom:14px}
+.screen h1{color:#fff;font-size:22px;font-weight:900;margin-bottom:6px;text-align:center}
+.screen .sub{color:#90c9a0;font-size:13px;text-align:center;margin-bottom:24px;line-height:1.6}
+
+/* 선택 화면 */
+.app-list{width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.app-item{background:rgba(255,255,255,0.13);border:1.5px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.app-item:active{background:rgba(255,255,255,0.22)}
+.ai-name{color:#fff;font-size:15px;font-weight:800}
+.ai-info{color:#90c9a0;font-size:11px;margin-top:3px}
+.ai-rate{color:#f4c430;font-size:11px;font-weight:700;margin-top:2px}
+.ai-arr{color:#f4c430;font-size:22px}
+.divider{display:flex;align-items:center;gap:10px;width:100%;max-width:400px;margin-bottom:16px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.2)}
+.divider span{color:rgba(255,255,255,0.45);font-size:12px}
+.btn-new{width:100%;max-width:400px;padding:14px;border-radius:14px;border:2px dashed rgba(255,255,255,0.35);background:transparent;color:#f4c430;font-size:15px;font-weight:800;cursor:pointer}
+
+/* 신규/수정 화면 */
+.setup-input{width:100%;max-width:400px;padding:14px 16px;border-radius:12px;border:2px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.12);color:#fff;font-size:17px;font-weight:700;outline:none;text-align:center;margin-bottom:10px}
+.setup-input::placeholder{color:rgba(255,255,255,0.35)}
+.setup-input:focus{border-color:#f4c430}
+.setup-label{color:#90c9a0;font-size:12px;font-weight:700;margin-bottom:6px;width:100%;max-width:400px;text-align:left}
+.setup-hint{color:rgba(255,255,255,0.4);font-size:11px;margin-bottom:20px;text-align:center;max-width:400px}
+.rate-row{display:flex;align-items:center;gap:10px;width:100%;max-width:400px;margin-bottom:10px}
+.rate-prefix{color:#fff;font-size:15px;font-weight:700;white-space:nowrap}
+.rate-input{flex:1;padding:14px;border-radius:12px;border:2px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.12);color:#fff;font-size:20px;font-weight:900;outline:none;text-align:center;-webkit-appearance:none}
+.rate-input:focus{border-color:#f4c430}
+.rate-suffix{color:#f4c430;font-size:15px;font-weight:700;white-space:nowrap}
+.btn-start{width:100%;max-width:400px;padding:14px;border-radius:14px;border:none;background:#f4c430;color:#1b3a2a;font-size:17px;font-weight:900;cursor:pointer;margin-bottom:10px}
+.btn-back{background:none;border:none;color:rgba(255,255,255,0.5);font-size:13px;cursor:pointer;text-decoration:underline;display:none}
+
+/* 앱 본체 */
+#app{display:none;max-width:480px;margin:0 auto;min-height:100vh}
+#hdr{background:linear-gradient(160deg,#1b3a2a,#2e6b47);padding:14px 18px;padding-top:max(env(safe-area-inset-top,14px),14px);position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,0.2)}
+.hdr-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.app-title{color:#fff;font-size:17px;font-weight:900}
+.app-sub{color:#90c9a0;font-size:10px;margin-top:1px}
+.hdr-btns{display:flex;gap:8px;flex-shrink:0}
+#add-btn{background:#f4c430;color:#1b3a2a;border:none;border-radius:20px;padding:7px 16px;font-weight:900;font-size:14px;cursor:pointer}
+#print-btn{background:rgba(255,255,255,0.15);color:#fff;border:1.5px solid rgba(255,255,255,0.35);border-radius:20px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer}
+#hdr-summary{background:rgba(0,0,0,0.2);border-radius:12px;padding:10px 14px}
+.sum-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.sum-row.last{margin-bottom:0;padding-top:6px;border-top:1px solid rgba(255,255,255,0.12);margin-top:2px}
+.sum-lbl{color:#90c9a0;font-size:11px;font-weight:700}
+.sum-val{font-weight:800;font-size:14px}
+.sum-sub{font-size:10px;color:#5a8a6a;margin-left:4px}
+
+/* 목록 */
+#list{padding:12px 12px 100px}
+.empty{text-align:center;padding:70px 20px;color:#bbb}
+.empty-icon{font-size:40px;margin-bottom:12px}
+.empty-t{font-size:15px;font-weight:700;color:#999}
+.empty-s{font-size:13px;margin-top:4px}
+.card{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,0.08);overflow:hidden;border-left:4px solid var(--gm)}
+.card.exp{border-left-color:var(--red)}
+.card-main{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;user-select:none}
+.c-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:var(--gl)}
+.card.exp .c-icon{background:var(--rl)}
+.c-mid{flex:1;min-width:0}
+.c-desc{font-weight:700;font-size:14px;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-date{font-size:11px;color:#999;margin-top:2px}
+.c-right{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;gap:2px}
+.a-usd{font-size:15px;font-weight:900;color:#1b6b3a}
+.card.exp .a-usd{color:var(--red)}
+.a-gtq{font-size:11px;color:#aaa}
+.a-tag{font-size:10px;color:#ccc}
+.c-rcpt{font-size:10px;font-weight:800;color:#fff;background:#c0392b;border-radius:4px;padding:2px 6px;letter-spacing:0.3px}
+.card-det{background:#f9fafb;border-top:1px solid #eee;padding:12px 14px;display:none}
+.card-det.on{display:block}
+.d-row{display:flex;justify-content:space-between;margin-bottom:10px}
+.d-lbl{font-size:11px;color:#999;font-weight:700;margin-bottom:2px}
+.d-val{font-weight:800;font-size:14px}
+.d-sub{font-size:11px;color:#aaa}
+.d-acts{display:flex;gap:8px}
+.d-acts button{flex:1;padding:9px 0;border-radius:8px;border:none;font-weight:700;font-size:13px;cursor:pointer}
+.b-edit{background:var(--bl);color:var(--blu)}
+.b-del{background:var(--rl);color:var(--red)}
+
+/* 입력 시트 */
+#sheet-ov{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;display:none;align-items:flex-end;justify-content:center}
+#sheet-ov.on{display:flex}
+#sheet{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:480px;padding:0 20px;padding-bottom:max(env(safe-area-inset-bottom,24px),24px);max-height:92vh;overflow-y:auto;animation:sup .25s ease}
+@keyframes sup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sh-hdl{width:40px;height:4px;background:#ddd;border-radius:2px;margin:14px auto 20px}
+.sh-ttl{font-weight:900;font-size:17px;color:var(--gd);margin-bottom:20px}
+.fg{margin-bottom:14px}
+.fl{font-size:12px;font-weight:700;color:#555;margin-bottom:6px}
+.fi{width:100%;padding:12px 14px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;outline:none;background:#fafafa;-webkit-appearance:none}
+.fi:focus{border-color:var(--gm)}
+.tr{display:flex;gap:8px}
+.tg{flex:1;padding:11px 0;border-radius:10px;border:2px solid #e0e0e0;font-weight:700;font-size:14px;cursor:pointer;background:#fafafa;color:#aaa}
+.tg.ai{border-color:var(--gm);background:var(--gl);color:#1b6b3a}
+.tg.ae{border-color:var(--red);background:var(--rl);color:var(--red)}
+.tg.au{border-color:var(--blu);background:var(--bl);color:var(--blu)}
+.tg.ag{border-color:var(--gm);background:var(--gl);color:var(--gd)}
+.a-in{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:10px;font-size:24px;font-weight:900;text-align:right;outline:none;background:#fafafa;-webkit-appearance:none}
+.a-in:focus{border-color:var(--gm)}
+.prev-b{background:#f0f7ff;border-radius:10px;padding:12px 14px;display:none;justify-content:space-between;align-items:center;margin-bottom:14px}
+.p-lbl{font-size:11px;color:#666}
+.p-usd{font-weight:900;color:var(--blu);font-size:15px}
+.p-gtq{font-size:12px;color:#888;margin-top:2px}
+.sv-btn{width:100%;padding:15px;border-radius:14px;border:none;background:var(--gd);color:#f4c430;font-size:17px;font-weight:900;cursor:pointer;margin-top:4px}
+
+/* 삭제 확인 */
+#del-ov{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+#del-ov.on{display:flex}
+#del-box{background:#fff;border-radius:16px;padding:28px 24px;width:100%;max-width:320px;text-align:center}
+.del-e{font-size:32px;margin-bottom:10px}
+#del-box h3{font-size:17px;font-weight:900;margin-bottom:8px}
+#del-box p{color:#999;font-size:13px;margin-bottom:24px}
+.del-row{display:flex;gap:10px}
+.del-row button{flex:1;padding:12px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;border:none}
+.dc{background:#f0f0f0;color:#333}
+.dd{background:var(--red);color:#fff}
+
+/* PDF 안내 */
+#pdf-ov{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:300;display:none;align-items:flex-end;justify-content:center}
+#pdf-ov.on{display:flex}
+#pdf-box{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:480px;padding:24px 24px max(env(safe-area-inset-bottom,32px),32px)}
+.pdf-hdl{width:40px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 20px}
+.pdf-title{font-size:18px;font-weight:900;color:#1b3a2a;margin-bottom:6px}
+.pdf-sub{font-size:13px;color:#666;margin-bottom:18px;line-height:1.6}
+.pdf-steps{background:#f0f7ff;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.pdf-steps-title{font-size:12px;font-weight:800;color:#1565c0;margin-bottom:8px}
+.pdf-steps-body{font-size:12px;color:#444;line-height:2}
+.pdf-go{width:100%;padding:15px;border-radius:14px;border:none;background:#1b3a2a;color:#f4c430;font-size:17px;font-weight:900;cursor:pointer;margin-bottom:10px}
+.pdf-cancel{width:100%;padding:12px;border-radius:14px;border:2px solid #e0e0e0;background:#fff;color:#666;font-size:15px;font-weight:700;cursor:pointer}
+
+/* 설치 배너 */
+#ibanner{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1b3a2a;color:#fff;border-radius:14px;padding:14px 16px;display:none;flex-direction:column;gap:10px;box-shadow:0 4px 24px rgba(0,0,0,0.3);z-index:80;width:calc(100% - 32px);max-width:448px}
+.ib-top{display:flex;align-items:center;gap:10px}
+.ib-txt{flex:1;font-size:13px;line-height:1.5}
+.ib-txt strong{color:#f4c430;display:block;font-size:14px;margin-bottom:2px}
+.ib-x{background:none;color:#90c9a0;border:none;font-size:20px;cursor:pointer;padding:0 4px}
+.ib-steps{background:rgba(255,255,255,0.08);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.8;color:#c8e6d0}
+.ib-steps b{color:#fff}
+.ib-btn{background:#f4c430;color:#1b3a2a;border:none;border-radius:10px;padding:10px;font-weight:900;font-size:14px;cursor:pointer;width:100%}
+
+/* 출력 전용 */
+#ph{display:none}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .screen,#hdr,#ibanner,#sheet-ov,#del-ov,#pdf-ov,.d-acts,#app>div:last-child{display:none!important}
+  #app{display:block!important;max-width:100%!important}
+  #list{padding:0!important}
+  #ph{display:block!important}
+  .card{break-inside:avoid;box-shadow:none!important;border-radius:6px!important;margin-bottom:5px!important;border-left-width:3px!important}
+  .card-det{display:none!important}
+  .c-rcpt{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- 선택 화면 -->
+<div id="scr-sel" class="screen">
+  <div class="logo">📒</div>
+  <h1>금전출납부</h1>
+  <p class="sub">사용할 출납부를 선택하세요</p>
+  <div class="app-list" id="app-list"></div>
+  <div class="divider"><span>또는</span></div>
+  <button class="btn-new" onclick="showNew()">＋ 새 출납부 만들기</button>
+</div>
+
+<!-- 신규/수정 생성 화면 -->
+<div id="scr-new" class="screen">
+  <div class="logo">📒</div>
+  <h1 id="new-ttl">새 출납부</h1>
+  <p class="sub">출납부 이름과 환율을 설정하세요</p>
+  <div class="setup-label">출납부 이름</div>
+  <input type="text" id="t-inp" class="setup-input" placeholder="예: 과테 여행, GMS 사역비" maxlength="20">
+  <div class="setup-label">환율 설정</div>
+  <div class="rate-row">
+    <span class="rate-prefix">$1 =</span>
+    <input type="number" id="r-inp" class="rate-input" placeholder="7.4" step="0.1" min="1" max="999">
+    <span class="rate-suffix">GTQ (께찰)</span>
+  </div>
+  <div class="setup-hint">환율은 나중에 수정할 수 있습니다</div>
+  <button class="btn-start" id="new-btn" onclick="doCreate()">시작하기 →</button>
+  <button class="btn-back" id="btn-back" onclick="goBack()">← 돌아가기</button>
+</div>
+
+<!-- 앱 본체 -->
+<div id="app">
+  <div id="hdr">
+    <div class="hdr-row">
+      <div>
+        <div class="app-title" id="hdr-ttl">📒</div>
+        <div class="app-sub" id="hdr-sub">Q7.4 = $1</div>
+      </div>
+      <div class="hdr-btns">
+        <button id="switch-btn" onclick="switchApp()" style="background:rgba(255,255,255,0.12);color:#fff;border:1.5px solid rgba(255,255,255,0.3);border-radius:20px;padding:7px 10px;font-weight:700;font-size:13px;cursor:pointer">📋</button>
+        <button id="print-btn" onclick="doPrint()">🖨 출력</button>
+        <button id="add-btn" onclick="openForm()">+ 추가</button>
+      </div>
+    </div>
+    <div id="hdr-summary">
+      <div class="sum-row">
+        <span class="sum-lbl">총 수입</span>
+        <div><span class="sum-val" style="color:#7ecba1" id="s-inc">$0.00</span><span class="sum-sub" id="s-ginc">Q0.00</span></div>
+      </div>
+      <div class="sum-row">
+        <span class="sum-lbl">총 지출</span>
+        <div><span class="sum-val" style="color:#f08080" id="s-exp">$0.00</span><span class="sum-sub" id="s-gexp">Q0.00</span></div>
+      </div>
+      <div class="sum-row last">
+        <span class="sum-lbl" style="color:#fff;font-weight:900">순 잔액</span>
+        <div><span class="sum-val" id="s-bal" style="font-size:17px">$0.00</span><span class="sum-sub" id="s-gbal">Q0.00</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="list"></div>
+</div>
+
+<!-- 출력 전용 헤더 -->
+<div id="ph">
+  <div style="text-align:center;padding:16px 0 14px;border-bottom:3px solid #1b3a2a;margin-bottom:14px">
+    <div style="font-size:26px;font-weight:900;color:#1b3a2a" id="ph-ttl"></div>
+    <div style="font-size:11px;color:#777;margin-top:5px" id="ph-dt"></div>
+  </div>
+  <div style="display:flex;border:1.5px solid #ddd;border-radius:8px;overflow:hidden;margin-bottom:8px">
+    <div style="flex:1;padding:8px 10px;border-right:1px solid #ddd;text-align:center">
+      <div style="font-size:10px;color:#999;font-weight:700">총 수입</div>
+      <div style="font-size:13px;font-weight:900;color:#1b6b3a" id="ph-inc"></div>
+    </div>
+    <div style="flex:1;padding:8px 10px;border-right:1px solid #ddd;text-align:center">
+      <div style="font-size:10px;color:#999;font-weight:700">총 지출</div>
+      <div style="font-size:13px;font-weight:900;color:#c0392b" id="ph-exp"></div>
+    </div>
+    <div style="flex:1;padding:8px 10px;text-align:center">
+      <div style="font-size:10px;color:#999;font-weight:700">순 잔액</div>
+      <div style="font-size:13px;font-weight:900" id="ph-bal"></div>
+    </div>
+  </div>
+  <div style="font-size:10px;color:#aaa;margin-bottom:8px" id="ph-rate"></div>
+</div>
+
+<!-- 입력 시트 -->
+<div id="sheet-ov" onclick="if(event.target===this)closeForm()">
+  <div id="sheet">
+    <div class="sh-hdl"></div>
+    <div class="sh-ttl" id="sh-ttl">새 항목</div>
+    <div class="fg"><div class="fl">날짜</div><input type="date" id="f-dt" class="fi"></div>
+    <div class="fg"><div class="fl">내역</div><input type="text" id="f-ds" class="fi" placeholder="거래 내역"></div>
+    <div class="fg">
+      <div class="fl">구분</div>
+      <div class="tr">
+        <button class="tg" id="b-i" onclick="setT('income')">⬆️ 수입</button>
+        <button class="tg" id="b-e" onclick="setT('expense')">⬇️ 지출</button>
+      </div>
+    </div>
+    <div class="fg">
+      <div class="fl">입력 통화</div>
+      <div class="tr">
+        <button class="tg" id="b-u" onclick="setCur('usd')">🇺🇸 USD $</button>
+        <button class="tg" id="b-g" onclick="setCur('gtq')">🇬🇹 GTQ Q</button>
+      </div>
+    </div>
+    <div class="fg">
+      <div class="fl" id="a-lbl">금액 (Q)</div>
+      <input type="number" inputmode="decimal" id="f-am" class="a-in" placeholder="0.00" oninput="updP()">
+    </div>
+    <div class="prev-b" id="prev-b">
+      <div class="p-lbl" id="prev-lbl">자동 환산</div>
+      <div><div class="p-usd" id="p-u"></div><div class="p-gtq" id="p-g"></div></div>
+    </div>
+    <button class="sv-btn" onclick="saveE()">저장</button>
+  </div>
+</div>
+
+<!-- 삭제 확인 -->
+<div id="del-ov">
+  <div id="del-box">
+    <div class="del-e">🗑️</div>
+    <h3>이 항목을 삭제할까요?</h3>
+    <p>삭제 후 복구할 수 없습니다</p>
+    <div class="del-row">
+      <button class="dc" onclick="closeDel()">취소</button>
+      <button class="dd" onclick="confDel()">삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF 안내 -->
+<div id="pdf-ov">
+  <div id="pdf-box">
+    <div class="pdf-hdl"></div>
+    <div class="pdf-title">🖨 PDF로 저장하기</div>
+    <div class="pdf-sub">인쇄 화면에서 PDF로 저장하세요</div>
+    <div class="pdf-steps">
+      <div class="pdf-steps-title">🍎 iPhone / iPad</div>
+      <div class="pdf-steps-body">① 아래 "인쇄 시작" 탭<br>② 미리보기를 <b>두 손가락으로 벌리기</b><br>③ PDF 미리보기에서 공유 □↑ → <b>파일에 저장</b></div>
+    </div>
+    <div class="pdf-steps" style="background:#f0fff4;margin-top:10px">
+      <div class="pdf-steps-title" style="color:#2e6b47">🤖 Android</div>
+      <div class="pdf-steps-body">① 아래 "인쇄 시작" 탭<br>② 프린터 선택 → <b>PDF로 저장</b></div>
+    </div>
+    <br>
+    <button class="pdf-go" onclick="startPrint()">인쇄 시작 →</button>
+    <button class="pdf-cancel" onclick="closePdfOv()">취소</button>
+  </div>
+</div>
+
+<!-- 설치 배너 -->
+<div id="ibanner">
+  <div class="ib-top">
+    <div class="ib-txt"><strong>📱 홈 화면에 추가하기</strong>아래 단계를 따라 설치하세요</div>
+    <button class="ib-x" onclick="disBanner()">✕</button>
+  </div>
+  <div class="ib-steps" id="ib-s"></div>
+  <button class="ib-btn" id="ib-b">설치하기</button>
+</div>
+
+<script>
+var I2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGvUlEQVR4nO2cy5HdSAwEx4/1YE1Y//3SXqXQj+TrIqpQechrN5DNjDcX6euf//79CuGbwQx3ZlUwvde6txof4Dthmz6SzQGs2meLSDfB7BOy20aRDoLZIWTPBpkTcpk9ZN8mmW/KZeaQvRtlviGXWUP2b5aplNs8Y9RbIVQjtnW+uLdCqEZs42yRb4VMjdymmRwYCWB6aWexLfM48WoA08u6i22YxZFXApheMkHs9jmckQYwvVyK2M0zJCAJYHopB6ZdTd+fBAFMSV18fxJHA5hexgn3AKb9OHEkgOklHHENYNqLIx8FMD28M24BTPtwhgDelLrszg08CmB66ARcApj2kAABvCV10X2buBXA9LBJTAcwvX8SBPCG1CV3beRSANNDJjIVwPTeiRCAWuqCezbzxwCmh0vm7QCm902GAJRSw+9ogACUUsPvaOCXAUwPtYG3ApjecwMEoJIafH4TBKCSGnx+Ez8EMD3MJtQBTO+3CQJQSA09uxECUEgNPbsRAlBIDT27EQJQSA09uxECUEgNPbsRAlBIDT27EQJQSA09uxECUEgNPbuRL4RCNfwCnIdfgBz4E0ghNfTsRghAITX07EYIQCE19OxGCEAhNfTsRghAITX07EYIQCE19OxGCEAhNfTsRghAITX07Eb4N8GnhYpd8laHXRKAQGrw+U0QgEpq8PlN/BQAYg8IFXvkrQ57JACB1PA7GiAApdTwOxr4bQCI/VCo2CFvddghAQikLrhnM38NALEfCBX7460O+yMAgdQld23kcgCIfShU7I63OuyOAARSF923idsBIPaBULE33uqwNwIQSF125wYeB4DYm0LFznirw86uBIDYG0LFvnirw76uBoDYi0LFrqbvT+KSKwIQSF18fxLHA2gX6+DJYYYELnu6G0CrWBdHLnM4c8vRkwDaxDr5cZrFkdt+ngbQItbNjds8Tjxy80kA28U6enGcyYHHXj4NYKNcZx/Os0W+1akAtoh1d+E+X9xbnQwgXWyCh4QZo97qdACJcpP2T5o1Yn9VAAlyE/dOnNl6b3UAjnKT902e3XLftwJwkLthzw07WO35dgBvC96227Z9xnebDEAleHqXjQGsfavxAW6Kn55h4iOx+mC2vZXysQDsIQCohgCgGgKAaggAqiEAqIYAoBoCgGoIAKohAKiGAKAaAoBqCACqIQCohgCgGgKAaggAqiEAqIYAoBoCgGoIAKohAKhm/L+luME3gxnuzKpgeq91bzU+wHfCNn0kmwNYtc8WkW6C2Sdkt40iHQSzQ8ieDTIn5DJ7yL5NMt+Uy8whezfKfEMus4bs3yxTKbd5xqi3QqhGbOt8cW+FUI3Yxtki3wqZGrlNMzkwEsD00s5iW+Zx4tUAppd1F9swiyOvBDC9ZILY7XM4Iw1gerkUsZtnSEASwPRSDky7mr4/CQKYkrr4/iSOBjC9jBPuAUz7ceJIANNLOOIawLQXRz4KYHp4Z9wCmPbhDAG8KXXZnRt4FMD00Am4BDDtIQECeEvqovs2cSuA6WGTmA5gev8kCOANqUvu2silAKaHTGQqgOm9EyEAtdQF92zmjwFMD5fM2wFM75sMASilht/RAAEopYbf0cAvA5geagNvBTC95wYIQCU1+PwmCEAlNfj8Jn4IYHqYTagDmN5vEwSgkBp6diMEoJAaenYjBKCQGnp2IwSgkBp6diMEoJAaenYjBKCQGnp2IwSgkBp6diMEoJAaenYjXwiFavgFOA+/ADnwJ5BCaujZjRCAQmro2Y0QgEJq6NmNEIBCaujZjRCAQmro2Y0QgEJq6NmNEIBCaujZjRCAQmro2Y3wb4JPCxW75K0OuyQAgdTg85sgAJXU4POb+CkAxB4QKvbIWx32SAACqeF3NEAASqnhdzTw2wAQ+6FQsUPe6rBDAhBIXXDPZv4aAGI/ECr2x1sd9kcAAqlL7trI5QAQ+1Co2B1vddgdAQikLrpvE7cDQOwDoWJvvNVhbwQgkLrszg08DgCxN4WKnfFWh51dCQCxN4SKffFWh31dDQCxF4WKXU3fn8QlVwQgkLr4/iSOB9Au1sGTwwwJXPZ0N4BWsS6OXOZw5pajJwG0iXXy4zSLI7f9PA2gRaybG7d5nHjk5pMAtot19OI4kwOPvXwawEa5zj6cZ4t8q1MBbBHr7sJ9vri3OhlAutgEDwkzRr3V6QAS5SbtnzRrxP6qABLkJu6dOLP13uoAHOUm75s8u+W+bwXgIHfDnht2sNrz7QDeFrxtt237jO82GYBK8PQuGwNY+1bjA9wUPz3DxEdi9cFse6v/AWMAdZXt5ACNAAAAAElFTkSuQmCC';
+var I5='data:image/png;base64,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';
+var entries=[],eid=null,did=null,fT='expense',fC='gtq',xid=null,dp=null,ci=-1,editAppIdx=-1;
+var R=7.4; // 현재 앱 환율
+
+// ── 앱 목록 관리 ──
+// cb_apps: [{title, rate, created}]
+// cb_d{i}: i번 앱 데이터
+function getApps(){try{return JSON.parse(localStorage.getItem('cb_apps')||'[]');}catch(e){return[];}}
+function setApps(a){localStorage.setItem('cb_apps',JSON.stringify(a));}
+function dk(i){return 'cb_d'+i;}
+
+// ── 마이그레이션 ──
+function migrate(){
+  var apps=getApps();
+  if(apps.length>0)return;
+  var t=localStorage.getItem('cb_title')||'';
+  var d='';
+  var ks=Object.keys(localStorage);
+  for(var i=0;i<ks.length;i++){
+    var k=ks[i];
+    if(k.slice(0,4)==='cb3_'||k.slice(0,7)==='cb_data'||k==='cb_d0'){
+      var v=localStorage.getItem(k);
+      if(v&&v.length>2){d=v;if(!t&&k.slice(0,4)==='cb3_')t=k.slice(4);break;}
+    }
+  }
+  if(t||d){
+    setApps([{title:t||'기본 출납부',rate:7.4,created:Date.now()}]);
+    localStorage.setItem(dk(0),d||'[]');
+  }
+}
+
+function load(){try{entries=JSON.parse(localStorage.getItem(dk(ci))||'[]');}catch(e){entries=[];}}
+function save(){localStorage.setItem(dk(ci),JSON.stringify(entries));}
+
+// ── 영수증 번호 재부여 (날짜순) ──
+function assignReceiptNos(){
+  // 지출 항목만 날짜순 정렬 후 1번부터 부여
+  var expOnly=entries.filter(function(e){return e.type==='expense';});
+  expOnly.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id;});
+  var no=1;
+  var noMap={};
+  expOnly.forEach(function(e){noMap[e.id]=no++;});
+  entries.forEach(function(e){
+    if(e.type==='expense')e.receiptNo=noMap[e.id];
+    else e.receiptNo=null;
+  });
+}
+
+// ── 화면 전환 ──
+function scr(id){
+  ['scr-sel','scr-new'].forEach(function(s){document.getElementById(s).classList.remove('on');});
+  document.getElementById('app').style.display='none';
+  if(id==='sel')document.getElementById('scr-sel').classList.add('on');
+  else if(id==='new')document.getElementById('scr-new').classList.add('on');
+  else document.getElementById('app').style.display='block';
+}
+
+// ── 선택 화면 ──
+function showSel(apps){
+  var h='';
+  for(var i=0;i<apps.length;i++){
+    var a=apps[i],cnt=0;
+    try{cnt=JSON.parse(localStorage.getItem(dk(i))||'[]').length;}catch(e){}
+    var dt=new Date(a.created).toLocaleDateString('ko-KR');
+    var rate=a.rate||7.4;
+    h+='<div class="app-item" onclick="selApp('+i+')">';
+    h+='<div>';
+    h+='<div class="ai-name">📒 '+a.title+'</div>';
+    h+='<div class="ai-info">거래 '+cnt+'건 · '+dt+'</div>';
+    h+='<div class="ai-rate">$1 = Q'+rate+'</div>';
+    h+='</div>';
+    h+='<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">';
+    h+='<div class="ai-arr">›</div>';
+    h+='<button onclick="editApp(event,'+i+')" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:8px;padding:4px 10px;font-size:11px;cursor:pointer;font-weight:700">⚙ 수정</button>';
+    h+='</div>';
+    h+='</div>';
+  }
+  document.getElementById('app-list').innerHTML=h;
+  scr('sel');
+}
+
+function selApp(i){
+  var apps=getApps();
+  if(!apps[i])return;
+  ci=i;R=apps[i].rate||7.4;
+  launch(apps[i].title);
+}
+
+function editApp(ev,i){
+  ev.stopPropagation();
+  var apps=getApps();
+  if(!apps[i])return;
+  editAppIdx=i;
+  document.getElementById('new-ttl').textContent='출납부 수정';
+  document.getElementById('new-btn').textContent='저장 →';
+  document.getElementById('t-inp').value=apps[i].title;
+  document.getElementById('r-inp').value=apps[i].rate||7.4;
+  document.getElementById('btn-back').style.display='block';
+  scr('new');
+}
+
+function showNew(){
+  editAppIdx=-1;
+  document.getElementById('new-ttl').textContent='새 출납부';
+  document.getElementById('new-btn').textContent='시작하기 →';
+  document.getElementById('t-inp').value='';
+  document.getElementById('r-inp').value='7.4';
+  var apps=getApps();
+  document.getElementById('btn-back').style.display=apps.length>0?'block':'none';
+  scr('new');
+  setTimeout(function(){document.getElementById('t-inp').focus();},200);
+}
+
+function goBack(){showSel(getApps());}
+
+function doCreate(){
+  var v=document.getElementById('t-inp').value.trim();
+  var rVal=parseFloat(document.getElementById('r-inp').value);
+  if(!v){document.getElementById('t-inp').focus();return;}
+  if(!rVal||rVal<=0){document.getElementById('r-inp').focus();return;}
+  var apps=getApps();
+  if(editAppIdx>=0){
+    // 기존 앱 수정
+    apps[editAppIdx].title=v;
+    apps[editAppIdx].rate=rVal;
+    setApps(apps);
+    ci=editAppIdx;R=rVal;
+    launch(v);
+  } else {
+    // 신규 앱
+    var newIdx=apps.length;
+    apps.push({title:v,rate:rVal,created:Date.now()});
+    setApps(apps);
+    ci=newIdx;R=rVal;
+    localStorage.setItem(dk(newIdx),'[]');
+    launch(v);
+  }
+}
+
+// ── 앱 실행 ──
+function switchApp(){
+  location.href=location.pathname;
+}
+function launch(title){
+  document.getElementById('hdr-ttl').textContent='📒 '+title;
+  document.getElementById('hdr-sub').textContent='Q'+R+' = $1 · Guatemala';
+  document.getElementById('page-title').textContent=title;
+  document.getElementById('meta-title').content=title;
+  document.getElementById('f-dt').value=new Date().toISOString().slice(0,10);
+  injectM(title);load();
+  assignReceiptNos();
+  render();scr('app');
+  setTimeout(chkBanner,1500);
+}
+
+// ── 초기화 ──
+window.addEventListener('load',function(){
+    migrate();
+  var apps=getApps();
+  // 기존 앱에 rate 없으면 기본값 설정
+  var changed=false;
+  apps.forEach(function(a){if(!a.rate){a.rate=7.4;changed=true;}});
+  if(changed)setApps(apps);
+  // URL 파라미터로 특정 앱 지정된 경우만 바로 실행 (홈화면 아이콘용)
+  var p=new URLSearchParams(location.search).get('app');
+  if(p!==null){var i=parseInt(p);if(!isNaN(i)&&apps[i]){ci=i;R=apps[i].rate||7.4;launch(apps[i].title);return;}}
+  // 앱이 1개면 자동 진입 (홈화면 아이콘 반복 문제 방지)
+  if(apps.length===1){ci=0;R=apps[0].rate||7.4;launch(apps[0].title);return;}
+  // 앱이 여러 개면 선택 화면
+  if(apps.length>1){showSel(apps);return;}
+  showNew();
+});
+
+// ── 포맷 ──
+function fmt(n,d){if(d===undefined)d=2;if(isNaN(n))return '-';return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ── 렌더 ──
+function render(){
+  entries.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id;});
+  var uB=0,tI=0,tE=0;
+  entries.forEach(function(e){if(e.type==='income'){uB+=e.ua;tI+=e.ua;}else{uB-=e.ua;tE+=e.ua;}});
+  document.getElementById('s-inc').textContent='$'+fmt(tI);
+  document.getElementById('s-ginc').textContent='Q'+fmt(tI*R);
+  document.getElementById('s-exp').textContent='$'+fmt(tE);
+  document.getElementById('s-gexp').textContent='Q'+fmt(tE*R);
+  var sb=document.getElementById('s-bal');
+  sb.textContent='$'+fmt(uB);sb.style.color=uB>=0?'#f4c430':'#ff7070';
+  document.getElementById('s-gbal').textContent='Q'+fmt(uB*R);
+  var list=document.getElementById('list');
+  if(!entries.length){
+    list.innerHTML='<div class="empty"><div class="empty-icon">📭</div><div class="empty-t">내역이 없습니다</div><div class="empty-s">+ 추가 버튼으로 시작하세요</div></div>';
+    return;
+  }
+  var rB=0,h='';
+  entries.forEach(function(row){
+    rB+=row.type==='income'?row.ua:-row.ua;
+    var gB=rB*R,inc=row.type==='income',uI=row.inputCurrency==='usd',op=xid===row.id;
+    var bc=rB>=0?'#1b6b3a':'#c0392b';
+    var sign=inc?'+':'-';
+    h+='<div class="card'+(inc?'':' exp')+'">';
+    h+='<div class="card-main" onclick="togC('+row.id+')">';
+    h+='<div class="c-icon">'+(inc?'⬆️':'⬇️')+'</div>';
+    h+='<div class="c-mid"><div class="c-desc">'+esc(row.desc)+'</div>';
+    h+='<div class="c-date">'+row.date+'</div></div>';
+    h+='<div class="c-right">';
+    h+='<div class="a-usd">'+sign+'$'+fmt(row.ua)+'</div>';
+    h+='<div class="a-gtq">'+(uI?'↳':'✎')+' Q'+fmt(row.ga)+' <span class="a-tag">'+(uI?'(환산)':'(입력)')+'</span></div>';
+    if(!inc&&row.receiptNo)h+='<div class="c-rcpt">No.'+row.receiptNo+'</div>';
+    h+='</div></div>';
+    h+='<div class="card-det'+(op?' on':'')+'">';
+    h+='<div class="d-row">';
+    h+='<div><div class="d-lbl">거래 후 잔액</div><div class="d-val" style="color:'+bc+'">$'+fmt(rB)+'</div><div class="d-sub">Q'+fmt(gB)+'</div></div>';
+    h+='<div style="text-align:right"><div class="d-lbl">입력 통화</div><div class="d-val" style="font-size:13px">'+(uI?'🇺🇸 USD':'🇬🇹 GTQ')+' 입력</div><div class="d-sub">Q'+R+'=$1</div></div>';
+    h+='</div>';
+    h+='<div class="d-acts">';
+    h+='<button class="b-edit" onclick="editE('+row.id+')">✏️ 수정</button>';
+    h+='<button class="b-del" onclick="openD('+row.id+')">🗑 삭제</button>';
+    h+='</div></div></div>';
+  });
+  list.innerHTML=h;
+}
+
+function togC(id){xid=xid===id?null:id;render();}
+
+// ── 입력 폼 ──
+function openForm(){
+  eid=null;fT='expense';fC='gtq';
+  document.getElementById('f-dt').value=new Date().toISOString().slice(0,10);
+  document.getElementById('f-ds').value='';
+  document.getElementById('f-am').value='';
+  document.getElementById('sh-ttl').textContent='새 항목';
+  document.getElementById('prev-b').style.display='none';
+  updTg();document.getElementById('sheet-ov').classList.add('on');
+  setTimeout(function(){document.getElementById('f-ds').focus();},300);
+}
+function closeForm(){document.getElementById('sheet-ov').classList.remove('on');eid=null;}
+function setT(t){fT=t;updTg();}
+function setCur(c){fC=c;updTg();updP();}
+function updTg(){
+  document.getElementById('b-i').className='tg'+(fT==='income'?' ai':'');
+  document.getElementById('b-e').className='tg'+(fT==='expense'?' ae':'');
+  document.getElementById('b-u').className='tg'+(fC==='usd'?' au':'');
+  document.getElementById('b-g').className='tg'+(fC==='gtq'?' ag':'');
+  document.getElementById('a-lbl').textContent=fC==='usd'?'금액 ($)':'금액 (Q)';
+}
+function updP(){
+  var raw=parseFloat(document.getElementById('f-am').value);
+  var pb=document.getElementById('prev-b');
+  if(!raw||raw<=0){pb.style.display='none';return;}
+  var u=fC==='usd'?raw:raw/R,g=fC==='gtq'?raw:raw*R;
+  document.getElementById('p-u').textContent='$'+fmt(u);
+  document.getElementById('p-g').textContent='Q'+fmt(g);
+  document.getElementById('prev-lbl').textContent='자동 환산 (Q'+R+'=$1)';
+  pb.style.display='flex';
+}
+function saveE(){
+  var dt=document.getElementById('f-dt').value;
+  var ds=document.getElementById('f-ds').value.trim();
+  var raw=parseFloat(document.getElementById('f-am').value);
+  if(!dt||!ds||!raw||raw<=0){alert('날짜, 내역, 금액을 모두 입력해주세요');return;}
+  var ua=fC==='usd'?raw:parseFloat((raw/R).toFixed(4));
+  var ga=fC==='gtq'?raw:parseFloat((raw*R).toFixed(2));
+  var e={id:eid!==null?eid:Date.now(),date:dt,desc:ds,type:fT,inputCurrency:fC,ua:ua,ga:ga,receiptNo:null};
+  if(eid!==null)entries=entries.map(function(x){return x.id===eid?e:x;});
+  else entries.push(e);
+  assignReceiptNos(); // 날짜순 영수증 번호 재부여
+  save();closeForm();render();
+}
+function editE(id){
+  var e=null;
+  for(var i=0;i<entries.length;i++){if(entries[i].id===id){e=entries[i];break;}}
+  if(!e)return;
+  eid=id;fT=e.type;fC=e.inputCurrency;
+  document.getElementById('f-dt').value=e.date;
+  document.getElementById('f-ds').value=e.desc;
+  document.getElementById('f-am').value=e.inputCurrency==='usd'?e.ua:e.ga;
+  document.getElementById('sh-ttl').textContent='항목 수정';
+  updTg();updP();document.getElementById('sheet-ov').classList.add('on');
+}
+
+// ── 삭제 ──
+function openD(id){did=id;document.getElementById('del-ov').classList.add('on');}
+function closeDel(){did=null;document.getElementById('del-ov').classList.remove('on');}
+function confDel(){
+  entries=entries.filter(function(e){return e.id!==did;});
+  assignReceiptNos();
+  save();closeDel();xid=null;render();
+}
+
+// ── PDF 출력 ──
+function doPrint(){
+  var apps=getApps();var title=apps[ci]?apps[ci].title:'금전출납부';
+  document.getElementById('ph-ttl').textContent=title;
+  document.getElementById('ph-dt').textContent=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})+' 출력';
+  document.getElementById('ph-rate').textContent='환율 Q'+R+' = $1  ·  지출 항목의 No.는 영수증 번호입니다';
+  var tI=0,tE=0,uB=0;
+  entries.forEach(function(e){if(e.type==='income'){tI+=e.ua;uB+=e.ua;}else{tE+=e.ua;uB-=e.ua;}});
+  document.getElementById('ph-inc').textContent='$'+fmt(tI)+' / Q'+fmt(tI*R);
+  document.getElementById('ph-exp').textContent='$'+fmt(tE)+' / Q'+fmt(tE*R);
+  var b=document.getElementById('ph-bal');
+  b.textContent='$'+fmt(uB)+' / Q'+fmt(uB*R);
+  b.style.color=uB>=0?'#1b6b3a':'#c0392b';
+  document.getElementById('pdf-ov').classList.add('on');
+}
+function startPrint(){
+  document.getElementById('pdf-ov').classList.remove('on');
+  setTimeout(function(){window.print();},300);
+}
+function closePdfOv(){document.getElementById('pdf-ov').classList.remove('on');}
+
+// ── Manifest ──
+function injectM(title){
+  var s=title.length>10?title.slice(0,10):title;
+  var m={name:title,short_name:s,start_url:location.pathname+'?app='+ci,scope:location.pathname,display:'standalone',orientation:'portrait-primary',background_color:'#1b3a2a',theme_color:'#1b3a2a',lang:'ko',icons:[{src:I2,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:I5,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+  var blob=new Blob([JSON.stringify(m)],{type:'application/manifest+json'});
+  document.getElementById('manifest-link').href=URL.createObjectURL(blob);
+}
+
+// ── 배너 ──
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!localStorage.getItem('cb_bd'))showBanner();});
+window.addEventListener('appinstalled',disBanner);
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
+function isSA(){return window.navigator.standalone||window.matchMedia('(display-mode:standalone)').matches;}
+function chkBanner(){
+  if(isSA()||localStorage.getItem('cb_bd'))return;
+  var s=document.getElementById('ib-s'),b=document.getElementById('ib-b');
+  if(isIOS()){
+    s.innerHTML='<b>① Safari</b>에서 열기 (필수)<br><b>②</b> 하단 공유 <b>□↑</b> 탭<br><b>③</b> "<b>홈 화면에 추가</b>" 선택<br><b>④</b> "<b>추가</b>" 탭';
+    b.textContent='✓ 알겠습니다';b.onclick=disBanner;
+  }else if(dp){
+    s.innerHTML='<b>①</b> 아래 버튼을 탭하면 설치됩니다';
+    b.textContent='📲 홈 화면에 추가';b.onclick=instPWA;
+  }else{return;}
+  document.getElementById('ibanner').style.display='flex';
+}
+function showBanner(){document.getElementById('ibanner').style.display='flex';}
+function disBanner(){localStorage.setItem('cb_bd','1');document.getElementById('ibanner').style.display='none';}
+function instPWA(){if(dp){dp.prompt();dp.userChoice.then(function(r){dp=null;if(r.outcome==='accepted')disBanner();});}}
+</script>
+</body>
+</html>
