@@ -216,6 +216,7 @@ body{font-family:-apple-system,'Segoe UI',sans-serif;background:#f5f7fa;overscro
         <div class="app-sub" id="hdr-sub">Q7.4 = $1</div>
       </div>
       <div class="hdr-btns">
+        <button id="switch-btn" onclick="switchApp()" style="background:rgba(255,255,255,0.12);color:#fff;border:1.5px solid rgba(255,255,255,0.3);border-radius:20px;padding:7px 10px;font-weight:700;font-size:13px;cursor:pointer">📋</button>
         <button id="print-btn" onclick="doPrint()">🖨 출력</button>
         <button id="add-btn" onclick="openForm()">+ 추가</button>
       </div>
@@ -278,7 +279,7 @@ body{font-family:-apple-system,'Segoe UI',sans-serif;background:#f5f7fa;overscro
     <div class="fg">
       <div class="fl">입력 통화</div>
       <div class="tr">
-        <button class="tg" id="b-u" onclick="setC('usd')">🇺🇸 USD $</button>
+        <button class="tg" id="b-u" onclick="setCur('usd')">🇺🇸 USD $</button>
         <button class="tg" id="b-g" onclick="setCur('gtq')">🇬🇹 GTQ Q</button>
       </div>
     </div>
@@ -479,6 +480,9 @@ function doCreate(){
 }
 
 // ── 앱 실행 ──
+function switchApp(){
+  location.href=location.pathname;
+}
 function launch(title){
   document.getElementById('hdr-ttl').textContent='📒 '+title;
   document.getElementById('hdr-sub').textContent='Q'+R+' = $1 · Guatemala';
@@ -519,8 +523,10 @@ window.addEventListener('load',function(){
   // URL 파라미터로 특정 앱 지정된 경우만 바로 실행 (홈화면 아이콘용)
   var p=new URLSearchParams(location.search).get('app');
   if(p!==null){var i=parseInt(p);if(!isNaN(i)&&apps[i]){ci=i;R=apps[i].rate||7.4;launch(apps[i].title);return;}}
-  // 그 외에는 항상 선택 화면 (앱이 1개여도 선택 화면에서 확인 후 진입)
-  if(apps.length>=1){showSel(apps);return;}
+  // 앱이 1개면 자동 진입 (홈화면 아이콘 반복 문제 방지)
+  if(apps.length===1){ci=0;R=apps[0].rate||7.4;launch(apps[0].title);return;}
+  // 앱이 여러 개면 선택 화면
+  if(apps.length>1){showSel(apps);return;}
   showNew();
 });
 
