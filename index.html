@@ -6,12 +6,6 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 
-<script>
-window.onerror = function(msg, url, line, col, error) {
-  document.body.innerHTML = '<div style="background:#fff;padding:24px;font-family:monospace;font-size:13px;color:#c0392b;white-space:pre-wrap">JS 오류 발생:\n\n' + msg + '\n\n위치: 줄 ' + line + ', 열 ' + col + '</div>';
-  return true;
-};
-</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,6 +13,7 @@ window.onerror = function(msg, url, line, col, error) {
 <meta id="meta-title" name="apple-mobile-web-app-title" content="금전출납부">
 <meta name="theme-color" content="#1b3a2a">
 <title id="page-title">금전출납부</title>
+<!-- v1783248660 -->
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGvUlEQVR4nO2cy5HdSAwEx4/1YE1Y//3SXqXQj+TrIqpQechrN5DNjDcX6euf//79CuGbwQx3ZlUwvde6txof4Dthmz6SzQGs2meLSDfB7BOy20aRDoLZIWTPBpkTcpk9ZN8mmW/KZeaQvRtlviGXWUP2b5aplNs8Y9RbIVQjtnW+uLdCqEZs42yRb4VMjdymmRwYCWB6aWexLfM48WoA08u6i22YxZFXApheMkHs9jmckQYwvVyK2M0zJCAJYHopB6ZdTd+fBAFMSV18fxJHA5hexgn3AKb9OHEkgOklHHENYNqLIx8FMD28M24BTPtwhgDelLrszg08CmB66ARcApj2kAABvCV10X2buBXA9LBJTAcwvX8SBPCG1CV3beRSANNDJjIVwPTeiRCAWuqCezbzxwCmh0vm7QCm902GAJRSw+9ogACUUsPvaOCXAUwPtYG3ApjecwMEoJIafH4TBKCSGnx+Ez8EMD3MJtQBTO+3CQJQSA09uxECUEgNPbsRAlBIDT27EQJQSA09uxECUEgNPbsRAlBIDT27EQJQSA09uxECUEgNPbuRL4RCNfwCnIdfgBz4E0ghNfTsRghAITX07EYIQCE19OxGCEAhNfTsRghAITX07EYIQCE19OxGCEAhNfTsRghAITX07Eb4N8GnhYpd8laHXRKAQGrw+U0QgEpq8PlN/BQAYg8IFXvkrQ57JACB1PA7GiAApdTwOxr4bQCI/VCo2CFvddghAQikLrhnM38NALEfCBX7460O+yMAgdQld23kcgCIfShU7I63OuyOAARSF923idsBIPaBULE33uqwNwIQSF125wYeB4DYm0LFznirw86uBIDYG0LFvnirw76uBoDYi0LFrqbvT+KSKwIQSF18fxLHA2gX6+DJYYYELnu6G0CrWBdHLnM4c8vRkwDaxDr5cZrFkdt+ngbQItbNjds8Tjxy80kA28U6enGcyYHHXj4NYKNcZx/Os0W+1akAtoh1d+E+X9xbnQwgXWyCh4QZo97qdACJcpP2T5o1Yn9VAAlyE/dOnNl6b3UAjnKT902e3XLftwJwkLthzw07WO35dgBvC96227Z9xnebDEAleHqXjQGsfavxAW6Kn55h4iOx+mC2vZXysQDsIQCohgCgGgKAaggAqiEAqIYAoBoCgGoIAKohAKiGAKAaAoBqCACqIQCohgCgGgKAaggAqiEAqIYAoBoCgGoIAKohAKhm/L+luME3gxnuzKpgeq91bzU+wHfCNn0kmwNYtc8WkW6C2Sdkt40iHQSzQ8ieDTIn5DJ7yL5NMt+Uy8whezfKfEMus4bs3yxTKbd5xqi3QqhGbOt8cW+FUI3Yxtki3wqZGrlNMzkwEsD00s5iW+Zx4tUAppd1F9swiyOvBDC9ZILY7XM4Iw1gerkUsZtnSEASwPRSDky7mr4/CQKYkrr4/iSOBjC9jBPuAUz7ceJIANNLOOIawLQXRz4KYHp4Z9wCmPbhDAG8KXXZnRt4FMD00Am4BDDtIQECeEvqovs2cSuA6WGTmA5gev8kCOANqUvu2silAKaHTGQqgOm9EyEAtdQF92zmjwFMD5fM2wFM75sMASilht/RAAEopYbf0cAvA5geagNvBTC95wYIQCU1+PwmCEAlNfj8Jn4IYHqYTagDmN5vEwSgkBp6diMEoJAaenYjBKCQGnp2IwSgkBp6diMEoJAaenYjBKCQGnp2IwSgkBp6diMEoJAaenYjXwiFavgFOA+/ADnwJ5BCaujZjRCAQmro2Y0QgEJq6NmNEIBCaujZjRCAQmro2Y0QgEJq6NmNEIBCaujZjRCAQmro2Y3wb4JPCxW75K0OuyQAgdTg85sgAJXU4POb+CkAxB4QKvbIWx32SAACqeF3NEAASqnhdzTw2wAQ+6FQsUPe6rBDAhBIXXDPZv4aAGI/ECr2x1sd9kcAAqlL7trI5QAQ+1Co2B1vddgdAQikLrpvE7cDQOwDoWJvvNVhbwQgkLrszg08DgCxN4WKnfFWh51dCQCxN4SKffFWh31dDQCxF4WKXU3fn8QlVwQgkLr4/iSOB9Au1sGTwwwJXPZ0N4BWsS6OXOZw5pajJwG0iXXy4zSLI7f9PA2gRaybG7d5nHjk5pMAtot19OI4kwOPvXwawEa5zj6cZ4t8q1MBbBHr7sJ9vri3OhlAutgEDwkzRr3V6QAS5SbtnzRrxP6qABLkJu6dOLP13uoAHOUm75s8u+W+bwXgIHfDnht2sNrz7QDeFrxtt237jO82GYBK8PQuGwNY+1bjA9wUPz3DxEdi9cFse6v/AWMAdZXt5ACNAAAAAElFTkSuQmCC">
 <link id="manifest-link" rel="manifest">
 <style>
@@ -501,24 +496,7 @@ function launch(title){
 
 // ── 초기화 ──
 window.addEventListener('load',function(){
-  // 진단 모드
-  if(location.search.indexOf('diag')>=0){
-    var allK=Object.keys(localStorage);
-    var html='<div style="background:#fff;padding:24px;font-family:monospace;font-size:12px;line-height:1.7;min-height:100vh">';
-    html+='<h2 style="margin-bottom:16px;font-family:sans-serif">localStorage 진단 ('+allK.length+'개 키)</h2>';
-    if(allK.length===0){html+='<p style="color:red">저장된 데이터 없음</p>';}
-    allK.forEach(function(k){
-      var v=localStorage.getItem(k)||'';
-      html+='<div style="margin-bottom:10px;padding:10px;background:#f5f5f5;border-radius:6px;word-break:break-all">';
-      html+='<b style="color:#1b3a2a">'+k+'</b><br>';
-      html+='<span style="color:#555">'+v.slice(0,200)+(v.length>200?'...':'')+'</span>';
-      html+='</div>';
-    });
-    html+='</div>';
-    document.body.innerHTML=html;
-    return;
-  }
-  migrate();
+    migrate();
   var apps=getApps();
   // 기존 앱에 rate 없으면 기본값 설정
   var changed=false;
