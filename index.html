@@ -486,6 +486,23 @@ function launch(title){
 
 // ── 초기화 ──
 window.addEventListener('load',function(){
+  // 진단 모드
+  if(location.search.indexOf('diag')>=0){
+    var allK=Object.keys(localStorage);
+    var html='<div style="background:#fff;padding:24px;font-family:monospace;font-size:12px;line-height:1.7;min-height:100vh">';
+    html+='<h2 style="margin-bottom:16px;font-family:sans-serif">localStorage 진단 ('+allK.length+'개 키)</h2>';
+    if(allK.length===0){html+='<p style="color:red">저장된 데이터 없음</p>';}
+    allK.forEach(function(k){
+      var v=localStorage.getItem(k)||'';
+      html+='<div style="margin-bottom:10px;padding:10px;background:#f5f5f5;border-radius:6px;word-break:break-all">';
+      html+='<b style="color:#1b3a2a">'+k+'</b><br>';
+      html+='<span style="color:#555">'+v.slice(0,200)+(v.length>200?'...':'')+'</span>';
+      html+='</div>';
+    });
+    html+='</div>';
+    document.body.innerHTML=html;
+    return;
+  }
   migrate();
   var apps=getApps();
   // 기존 앱에 rate 없으면 기본값 설정
