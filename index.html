@@ -492,11 +492,11 @@ window.addEventListener('load',function(){
   var changed=false;
   apps.forEach(function(a){if(!a.rate){a.rate=7.4;changed=true;}});
   if(changed)setApps(apps);
-  // URL 파라미터
+  // URL 파라미터로 특정 앱 지정된 경우만 바로 실행 (홈화면 아이콘용)
   var p=new URLSearchParams(location.search).get('app');
   if(p!==null){var i=parseInt(p);if(!isNaN(i)&&apps[i]){ci=i;R=apps[i].rate||7.4;launch(apps[i].title);return;}}
-  if(apps.length===1){ci=0;R=apps[0].rate||7.4;launch(apps[0].title);return;}
-  if(apps.length>1){showSel(apps);return;}
+  // 그 외에는 항상 선택 화면 (앱이 1개여도 선택 화면에서 확인 후 진입)
+  if(apps.length>=1){showSel(apps);return;}
   showNew();
 });
 
