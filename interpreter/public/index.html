@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 실시간 양방향 통역</title>
+<style>
+  :root { --bg:#f4f6fb; --surface:#fff; --ink:#1b2437; --muted:#5d6a82; --line:#dde3ef; --accent:#2457d6; --accent-ink:#fff; --accent2:#4a3fc4; --rec:#d92d2d; --note:#e6ebf6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1522; --surface:#1a2234; --ink:#e8ecf5; --muted:#9aa7c0; --line:#2b3550; --accent:#5b86f5; --accent-ink:#0b1020; --accent2:#8a80f0; --rec:#ff6b6b; --note:#1f2940; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif; font-size:16px; display:flex; flex-direction:column; }
+  header { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px; text-align:center; }
+  header h1 { margin:0; font-size:1.2rem; }
+  header p { margin:3px 0 0; font-size:.85rem; opacity:.92; }
+  .chat { flex:1; min-height:0; overflow-y:auto; width:100%; max-width:800px; margin:0 auto; padding:16px; display:flex; flex-direction:column; gap:14px; }
+  .note { align-self:center; background:var(--note); color:var(--muted); padding:10px 14px; border-radius:10px; font-size:.9rem; text-align:center; line-height:1.5; }
+  .msg { max-width:min(84%,520px); animation:in .25s ease-out; }
+  .msg.es { align-self:flex-start; } .msg.ko { align-self:flex-end; } .msg.err { align-self:center; max-width:92%; }
+  .bubble { padding:12px 16px; border-radius:16px; box-shadow:0 1px 3px rgba(0,0,0,.08); overflow-wrap:anywhere; }
+  .es .bubble { background:var(--surface); border:1px solid var(--line); border-bottom-left-radius:4px; }
+  .ko .bubble { background:var(--accent); color:var(--accent-ink); border-bottom-right-radius:4px; }
+  .err .bubble { background:var(--note); color:var(--ink); text-align:center; }
+  .orig { font-size:.82rem; opacity:.78; margin-bottom:5px; }
+  .trans { font-size:1.1rem; line-height:1.5; font-weight:500; }
+  @keyframes in { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .dock { background:var(--surface); border-top:1px solid var(--line); padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .status { min-height:1.4em; font-size:.95rem; color:var(--muted); text-align:center; }
+  .status.rec { color:var(--rec); font-weight:600; }
+  .mic { width:84px; height:84px; border-radius:50%; border:0; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; cursor:pointer; box-shadow:0 4px 14px rgba(36,87,214,.35); touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .mic.rec { background:var(--rec); animation:pulse 1.5s infinite; }
+  .mic:disabled { opacity:.5; cursor:default; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(217,45,45,.45)} 70%{box-shadow:0 0 0 18px rgba(217,45,45,0)} 100%{box-shadow:0 0 0 0 rgba(217,45,45,0)} }
+  .gate { position:fixed; inset:0; background:var(--bg); display:none; place-items:center; padding:16px; z-index:10; }
+  .gate.on { display:grid; }
+  .gate form { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; width:100%; max-width:360px; display:flex; flex-direction:column; gap:12px; }
+  .gate input { font:inherit; font-size:18px; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  .gate button { font:inherit; font-weight:600; padding:12px; border:0; border-radius:10px; background:var(--accent); color:var(--accent-ink); }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) { .msg, .mic.rec { animation:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 실시간 양방향 통역</h1>
+  <p>한국어 ⇄ 스페인어 · 말하는 언어를 자동으로 알아봅니다</p>
+</header>
+
+<main class="chat" id="chat" aria-live="polite">
+  <div class="note" id="guide">🎤 버튼을 누르고 한국어 또는 스페인어로 말하세요.<br>중간에 쉬어도 계속 듣습니다. 다 말했으면 🎤를 다시 눌러 끄면 번역됩니다.</div>
+</main>
+
+<div class="dock">
+  <div class="status" id="status">🎤를 눌러 시작하세요</div>
+  <button class="mic" id="mic" type="button" aria-label="녹음 시작">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+  </button>
+</div>
+
+<div class="gate" id="gate">
+  <form id="gateForm">
+    <strong>접속 코드를 입력하세요</strong>
+    <input id="codeIn" type="password" autocomplete="off" aria-label="접속 코드">
+    <button type="submit">확인</button>
+    <small id="gateErr" style="color:var(--rec)"></small>
+  </form>
+</div>
+
+<script>
+  const chat = document.getElementById('chat'), micBtn = document.getElementById('mic');
+  const statusEl = document.getElementById('status'), guide = document.getElementById('guide');
+  const gate = document.getElementById('gate'), codeIn = document.getElementById('codeIn'), gateErr = document.getElementById('gateErr');
+  const IDLE = '🎤를 눌러 시작하세요';
+  let code = ''; try { code = localStorage.getItem('code') || ''; } catch {}
+  let recorder = null, stream = null, chunks = [], startedAt = 0, tick = null, pending = 0;
+
+  function setStatus(t, cls = '') { statusEl.textContent = t; statusEl.className = 'status ' + cls; }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function scroll() { chat.scrollTop = chat.scrollHeight; }
+
+  function pickMime() {
+    if (!window.MediaRecorder) return '';
+    return ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'].find((m) => MediaRecorder.isTypeSupported(m)) || '';
+  }
+
+  function addResult(d) {
+    guide.hidden = true;
+    const m = el('div', 'msg ' + d.language), b = el('div', 'bubble');
+    b.append(el('div', 'orig', (d.language === 'es' ? '🇪🇸 스페인어 원문: ' : '🇰🇷 한국어 원문: ') + d.original), el('div', 'trans', d.translation));
+    m.append(b); chat.append(m); scroll();
+  }
+  function addNote(t) {
+    guide.hidden = true;
+    const m = el('div', 'msg err'), b = el('div', 'bubble', t); m.append(b); chat.append(m); scroll();
+  }
+
+  async function send(blob) {
+    pending++; setStatus('번역 중...');
+    try {
+      const r = await fetch('/api/interpret', { method: 'POST', headers: { 'content-type': blob.type || 'audio/webm', 'x-access-code': code }, body: blob });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 401) { askCode('접속 코드가 맞지 않습니다.'); }
+      else if (d.error === 'no_key') addNote('서버에 OpenAI API 키가 설정되지 않았습니다. 관리자에게 알려 주세요.');
+      else if (!r.ok) addNote('번역 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      else if (d.empty) addNote('말소리가 들리지 않았습니다. 다시 말씀해 주세요.');
+      else if (d.unsupported) addNote(`한국어 또는 스페인어로 말씀해 주세요. (인식된 언어: ${d.unsupported}) “${d.original}”`);
+      else addResult(d);
+    } catch { addNote('서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'); }
+    pending--;
+    if (!recorder) setStatus(IDLE);
+  }
+
+  async function start() {
+    if (!navigator.mediaDevices || !window.MediaRecorder) { addNote('이 브라우저는 녹음을 지원하지 않습니다. Safari 또는 Chrome 최신 버전을 사용해 주세요.'); return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch { addNote('마이크 권한이 필요합니다. 설정에서 이 사이트의 마이크를 허용해 주세요. (주소가 https:// 인지도 확인하세요)'); return; }
+    chunks = [];
+    const mime = pickMime();
+    recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    const rec = recorder;
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      const blob = new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' });
+      recorder = null; stream = null;
+      send(blob);
+    };
+    rec.start(1000);
+    startedAt = Date.now();
+    micBtn.classList.add('rec'); micBtn.setAttribute('aria-label', '녹음 끄고 번역');
+    tick = setInterval(() => { const s = Math.floor((Date.now() - startedAt) / 1000); setStatus(`듣는 중... ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}  (🎤를 끄면 번역)`, 'rec'); }, 250);
+    setStatus('듣는 중... 0:00  (🎤를 끄면 번역)', 'rec');
+  }
+  function stop() {
+    clearInterval(tick);
+    micBtn.classList.remove('rec'); micBtn.setAttribute('aria-label', '녹음 시작');
+    if (Date.now() - startedAt < 500) { chunks = []; }
+    const r = recorder; setStatus('번역 중...'); r.stop();
+  }
+  micBtn.addEventListener('click', () => { recorder ? stop() : start(); });
+
+  function askCode(msg = '') { gateErr.textContent = msg; gate.classList.add('on'); codeIn.focus(); }
+  document.getElementById('gateForm').addEventListener('submit', (e) => {
+    e.preventDefault(); code = codeIn.value.trim(); try { localStorage.setItem('code', code); } catch {}
+    gate.classList.remove('on'); codeIn.value = '';
+  });
+
+  fetch('/api/config').then((r) => r.json()).then((c) => {
+    if (c.needsCode && !code) askCode();
+    if (!c.ready) addNote('서버에 OpenAI API 키가 설정되지 않았습니다. .env 파일을 확인해 주세요.');
+  }).catch(() => {});
+</script>
+</body>
+</html>

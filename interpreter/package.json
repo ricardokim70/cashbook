@@ -1,0 +1,9 @@
+{
+  "name": "ko-es-interpreter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "한국어 ⇄ 스페인어 음성 통역 (OpenAI Whisper)",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
